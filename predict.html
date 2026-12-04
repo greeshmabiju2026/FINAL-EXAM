@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Employment Prediction</h1>
+  <form method="post">
+    <label for="age_group">Age group</label>
+    <input id="age_group" name="age_group" placeholder="Example: 25-34" required>
+
+    <label for="education">Education</label>
+    <input id="education" name="education" placeholder="Example: Graduate" required>
+
+    <label for="industry">Industry</label>
+    <input id="industry" name="industry" placeholder="Example: IT" required>
+
+    <label for="location">Location</label>
+    <input id="location" name="location" placeholder="Example: Kerala" required>
+
+    <label for="ai_risk">AI risk</label>
+    <input id="ai_risk" name="ai_risk" placeholder="Low, Moderate, or High" required>
+
+    <label for="experience">Years of experience</label>
+    <input id="experience" type="number" name="experience" min="0" step="0.1" required>
+
+    <label for="salary">Monthly salary (INR)</label>
+    <input id="salary" type="number" name="salary" min="0" step="0.01" required>
+
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if prediction %}
+    <p class="result">Prediction: {{ prediction }}</p>
+    {% if confidence is not none %}<p>Model confidence: {{ confidence }}%</p>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}

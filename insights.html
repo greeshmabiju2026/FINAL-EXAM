@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Workforce Insights</h1>
+  {% if charts.status_labels %}
+    <h2>Employment status distribution</h2>
+    <canvas id="statusChart"></canvas>
+  {% endif %}
+  {% if charts.industry_labels %}
+    <h2>Records by industry</h2>
+    <canvas id="industryChart"></canvas>
+  {% endif %}
+  {% if charts.salary_labels %}
+    <h2>Average salary by employment status</h2>
+    <canvas id="salaryChart"></canvas>
+  {% endif %}
+  {% if not charts.status_labels %}
+    <p>Place the cleaned dataset beside app.py to display workforce charts.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Model performance</h2>
+  {% if metrics %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr>{% for key in metrics[0].keys() %}<th>{{ key }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in metrics %}<tr>{% for value in row.values() %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>Add model_metrics.json beside app.py to display model metrics.</p>
+  {% endif %}
+</div>
+
+<script id="chart-data" type="application/json">{{ charts | tojson }}</script>
+{% endblock %}
